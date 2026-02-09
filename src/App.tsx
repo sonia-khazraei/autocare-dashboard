@@ -1,11 +1,18 @@
+import { MantineProvider } from '@mantine/core'
 import './App.css'
+import '@mantine/core/styles.css';
+import Layout from './components/Layout/Layout';
 
 function App() {
 
   return (
-    <>
-      <h1>My AuroCare Application</h1>
-    </>
+    <MantineProvider >
+      <Layout>
+        <h1>My AutoCare Application</h1>
+      </Layout>
+    </MantineProvider>
+
+
   )
 }
 

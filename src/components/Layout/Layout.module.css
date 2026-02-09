@@ -1,0 +1,31 @@
+.content {
+    padding: 16px;
+}
+
+@media (min-width: 300px) {
+    .content {
+        padding: 0px;
+    }
+}
+
+@media (min-width: 1080px) {
+    .content {
+        padding: 16px;
+        padding-right: 86px;
+    }
+
+    .parentContent {
+        width: calc(100% - 70px);
+    }
+}
+
+@media (min-width: 1280px) {
+    .content {
+        padding: 16px;
+        padding-right: 16px;
+    }
+
+    .parentContent {
+        width: calc(100% - 300px);
+    }
+}
