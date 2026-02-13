@@ -6,7 +6,7 @@ import Navbar from "./Navbar/Navbar"
 
 
 
-export default function Layout({ children }: WithChildren) {
+export default function AppLayout({ children }: WithChildren) {
     return (
         <Fragment>
             <div className="h-full w-full flex flex-row">
