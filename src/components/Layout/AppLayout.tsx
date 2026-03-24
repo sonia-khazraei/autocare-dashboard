@@ -13,9 +13,9 @@ export default function AppLayout({ children }: WithChildren) {
                 <Sidebar />
                 <div className={`flex flex-col h-full grow ${classes.parentContent}`}>
                     <Navbar>Navbar</Navbar>
-                    <div className={`grow mt-1 bg-neutral-100 ${classes.content}`}>
+                    <ScrollArea className={`grow mt-1 bg-neutral-100 ${classes.content}`} classNames={{ content: "h-full" }}>
                         {children}
-                    </div>
+                    </ScrollArea>
                 </div>
             </div>
         </Fragment>)
