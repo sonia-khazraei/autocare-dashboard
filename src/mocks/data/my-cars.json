@@ -1,0 +1,28 @@
+{
+    "cars": [
+        {
+            "id": "car-1",
+            "brand": "Toyota",
+            "model": "Corolla",
+            "year": 2019,
+            "plateNumber": "AB-123-CD",
+            "engineType": "petrol",
+            "mileage": 45000,
+            "color": "White",
+            "createdAt": "2023-06-15",
+            "totalServices": 3
+        },
+        {
+            "id": "car-2",
+            "brand": "BMW",
+            "model": "X3",
+            "year": 2021,
+            "plateNumber": "ZX-908-QW",
+            "engineType": "diesel",
+            "mileage": 28000,
+            "color": "Black",
+            "createdAt": "2023-09-01",
+            "totalServices": 3
+        }
+    ]
+}

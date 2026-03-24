@@ -1,0 +1,85 @@
+{
+    "services": [
+        {
+            "id": "oil-change",
+            "name": "Oil Change",
+            "description": "Replace engine oil and oil filter",
+            "basePrice": 79,
+            "discountPercentage": 10,
+            "durationMinutes": 30,
+            "category": "maintenance"
+        },
+        {
+            "id": "brake-inspection",
+            "name": "Brake Inspection",
+            "description": "Inspect brake pads, discs, and brake fluid",
+            "basePrice": 49,
+            "discountPercentage": 0,
+            "durationMinutes": 20,
+            "category": "inspection"
+        },
+        {
+            "id": "full-service",
+            "name": "Full Service",
+            "description": "Comprehensive vehicle inspection and servicing",
+            "basePrice": 199,
+            "discountPercentage": 15,
+            "durationMinutes": 90,
+            "category": "maintenance"
+        },
+        {
+            "id": "engine-diagnostics",
+            "name": "Engine Diagnostics",
+            "description": "Computer diagnostics for engine performance issues",
+            "basePrice": 99,
+            "discountPercentage": 0,
+            "durationMinutes": 45,
+            "category": "diagnostics"
+        },
+        {
+            "id": "tire-rotation",
+            "name": "Tire Rotation",
+            "description": "Rotate tires to ensure even wear",
+            "basePrice": 39,
+            "discountPercentage": 5,
+            "durationMinutes": 25,
+            "category": "maintenance"
+        },
+        {
+            "id": "wheel-alignment",
+            "name": "Wheel Alignment",
+            "description": "Adjust wheel angles to manufacturer specifications",
+            "basePrice": 89,
+            "discountPercentage": 10,
+            "durationMinutes": 40,
+            "category": "maintenance"
+        },
+        {
+            "id": "battery-replacement",
+            "name": "Battery Replacement",
+            "description": "Replace car battery and test charging system",
+            "basePrice": 129,
+            "discountPercentage": 0,
+            "durationMinutes": 35,
+            "category": "repair"
+        },
+        {
+            "id": "air-filter-replacement",
+            "name": "Air Filter Replacement",
+            "description": "Replace engine air filter",
+            "basePrice": 29,
+            "discountPercentage": 0,
+            "durationMinutes": 15,
+            "category": "maintenance"
+        },
+        {
+            "id": "ac-service",
+            "name": "A/C Service",
+            "description": "Inspect and refill air conditioning system",
+            "basePrice": 119,
+            "discountPercentage": 10,
+            "durationMinutes": 50,
+            "category": "repair"
+        }
+    ]
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "brand": "Toyota",
+    "models": [
+      {
+        "id": "corolla",
+        "name": "Corolla"
+      },
+      {
+        "id": "camry",
+        "name": "Camry"
+      },
+      {
+        "id": "rav4",
+        "name": "RAV4"
+      }
+    ]
+  },
+  {
+    "brand": "BMW",
+    "models": [
+      {
+        "id": "x3",
+        "name": "X3"
+      },
+      {
+        "id": "x5",
+        "name": "X5"
+      },
+      {
+        "id": "320i",
+        "name": "320i"
+      }
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "models": [
+      {
+        "id": "elantra",
+        "name": "Elantra"
+      },
+      {
+        "id": "tucson",
+        "name": "Tucson"
+      },
+      {
+        "id": "accent",
+        "name": "Accent"
+      }
+    ]
+  }
+]
