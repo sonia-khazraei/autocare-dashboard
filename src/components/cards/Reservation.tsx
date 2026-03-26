@@ -12,9 +12,10 @@ type ReservationProps = {
 
 export default function Reservation({ carModel, plateNumber, serviceType, serviceDate, cost, state }: ReservationProps) {
 
+    const cardStyle = state != "upcoming" ? "opacity-50" : ""
     return (
         <>
-            <Paper shadow="xs" p={"md"} >
+            <Paper shadow="xs" p={"md"} className={cardStyle} >
                 <Group >
                     <IconCar size={48} />
                     <Stack gap={"xs"} className='flex-grow'>
