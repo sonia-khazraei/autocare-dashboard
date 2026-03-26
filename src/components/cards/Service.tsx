@@ -20,11 +20,13 @@ export default function Service({ name, description, basePrice, discountPercenta
     return (
         <>
             <BookReservationModal opened={opened} onClose={() => setOpened(false)} serviceName={name} cost={finalPrice} duration={durationMinutes} />
-            <Card shadow="sm" padding="lg" radius="md" withBorder className="justify-between">
-                <Card.Section>
+            <Card shadow="lg" padding="lg" radius="md" withBorder className="justify-between">
+                <Card.Section className="flex">
                     <Image
-                        src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-8.png"
-                        height={160}
+                        src="./vite.svg"
+                        height={60}
+                        width={60}
+                        className="!w-1/2"
                         alt="Norway"
                     />
                 </Card.Section>
