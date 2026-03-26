@@ -1,4 +1,4 @@
-import { Box } from "@mantine/core";
+import { Box, Image } from "@mantine/core";
 import UserMenu from "../UserMenu";
 
 
@@ -6,7 +6,12 @@ import UserMenu from "../UserMenu";
 export default function () {
     return (
         <Box mih={60}  >
-            <div className="flex justify-end gap-2 items-center m-2">
+            <div className="flex justify-between gap-2 items-center m-2">
+                <Image w={150}
+                    alt='Car Logo'
+                    src="./CarLogo.JPG"
+                    className="md:!opacity-0"
+                />
                 <UserMenu />
             </div>
         </Box>

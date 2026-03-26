@@ -1,7 +1,5 @@
-import {
-    IconCar
-} from '@tabler/icons-react';
-import { Group } from '@mantine/core';
+
+import { Group, Image } from '@mantine/core';
 import classes from './Sidebar.module.css';
 import { Link } from '@tanstack/react-router';
 import { data } from "./SidebarLinks"
@@ -21,9 +19,11 @@ export default function Sidebar() {
         <nav className={`!hidden md:!flex ${classes.navbar}`}>
             <div className={classes.navbarMain}>
                 <Group className={classes.header} justify="space-between">
-                    <IconCar size={28} />
+                    <Image w={150}
+                        alt='Car Logo'
+                        src="./CarLogo.JPG"
+                    />
                 </Group>
-
                 {links}
             </div>
         </nav>
