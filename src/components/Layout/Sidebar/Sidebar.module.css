@@ -33,30 +33,47 @@
     border-radius: var(--mantine-radius-sm);
     font-weight: 500;
 
-    &:not(.active):hover {
+    &:hover {
         background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
         color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
 
-        .linkIcon {
-            color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
-        }
     }
+}
 
+.bottomLink {
+    flex-direction: column;
+    justify-content: center;
+}
 
+.linkLabel {
+    color: var(--mantine-color-blue-light-color);
+}
+
+.active .linkLabel {
+    color: var(--mantine-color-orange-light-color);
+}
+
+.bottomLink svg {
+    margin: 0;
 }
 
 .active {
     background-color: var(--mantine-color-blue-light);
-    color: var(--mantine-color-blue-light-color);
+    /* color: var(--mantine-color-blue-light-color); */
 
     .linkIcon {
-        color: var(--mantine-color-blue-light-color);
+        color: var(--mantine-color-orange-light-color);
     }
 }
 
 .linkIcon {
-    color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
+    color: var(--mantine-color-blue-light-color);
     margin-right: var(--mantine-spacing-sm);
-    width: 25px;
-    height: 25px;
+    width: 24px;
+    height: 24px;
+}
+
+.bottomLinkIcon {
+    width: 32px;
+    height: 32px;
 }

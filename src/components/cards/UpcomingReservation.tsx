@@ -13,20 +13,20 @@ export default function UpComingReservation({ carModel, plateNumber, serviceType
 
     return (
         <>
-            <Paper shadow="xs" p={"xs"} >
-                <Group >
-                    <IconCar size={48} />
-                    <Stack gap={"xs"} className='flex-grow'>
+            <Paper shadow="xs" p={"xs"} className='w-full md:w-auto' >
+                <Group wrap='nowrap' >
+                    <IconCar size={48} className='text-gray-500' />
+                    <Stack gap={0} className='flex-grow'>
                         <Stack gap={0}>
-                            <Group>
-                                <Text fw={"bold"} >{carModel}</Text>
-                                <Text py={2} px={8}  >{`$${cost}`}</Text>
+                            <Group wrap='nowrap'>
+                                <Text fw={"bold whitespace-nowrap"} >{carModel}</Text>
+                                <Text py={2} px={8} bg='blue.1' className='rounded-sm'  >{`$${cost}`}</Text>
                             </Group>
-                            <Text fz={"md"} >{plateNumber}</Text>
+                            {/* <Text fz={"md"} >{plateNumber}</Text> */}
                         </Stack>
                         <Stack gap={0}>
-                            <Text fz={"md"} >{serviceType}</Text>
-                            <Text size='xs' c={"gray.6"}>{serviceDate}</Text>
+                            <Text fz={"md"} c={"gray.6"}>{serviceType}</Text>
+                            <Text size='xs' c={"gray.5"}>{serviceDate}</Text>
                         </Stack>
 
                     </Stack>

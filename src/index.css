@@ -99,3 +99,8 @@ button:focus-visible {
 .mantine-Modal-body {
   padding: 24px !important;
 }
+
+.mantine-Button-root {
+  background-color: var(--mantine-color-blue-light) !important;
+  color: rgb(57, 57, 57) !important;
+}

@@ -14,10 +14,10 @@ export default function BookService() {
                 <SegmentedControl className="" value={viewMode} onChange={setViewMode} data={categories} />
             </Box>
             <Space h={36} />
-            <SimpleGrid cols={3}>
+            <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }}>
                 {services.map(s => <Service {...s} />)}
             </SimpleGrid>
-        </div>
+        </div >
 
     )
 }

@@ -1,10 +1,14 @@
 import { Box } from "@mantine/core";
-import type { WithChildren } from "../../../types/global"
+import UserMenu from "../UserMenu";
 
 
 
-export default function ({ children }: WithChildren) {
+export default function () {
     return (
-        <Box h={60}  >{children}</Box>
+        <Box mih={60}  >
+            <div className="flex justify-end gap-2 items-center m-2">
+                <UserMenu />
+            </div>
+        </Box>
     )
 }
