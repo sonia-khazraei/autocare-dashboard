@@ -1,4 +1,4 @@
-import { SimpleGrid, SegmentedControl } from "@mantine/core";
+import { SimpleGrid } from "@mantine/core";
 import Reservation from "../components/cards/Reservation";
 import reservationsData from "../mocks/data/reservations.json"
 import carsData from "../mocks/data/my-cars.json";
@@ -45,7 +45,7 @@ export default function Reservations() {
 
     return (
         <>
-           
+
             <SimpleGrid
                 cols={{ base: 1, md: 3, xl: 4 }}
                 // spacing={{ base: 10, sm: 'xl' }}

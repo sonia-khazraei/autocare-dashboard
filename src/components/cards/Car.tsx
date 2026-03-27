@@ -1,5 +1,5 @@
-import { Text, Paper, Group, Stack, Button, ActionIcon } from '@mantine/core';
-import { IconCar, IconTrash, IconTool } from '@tabler/icons-react'
+import { Text, Paper, Group, Stack, Button, ActionIcon, Image } from '@mantine/core';
+import { IconTrash, IconTool } from '@tabler/icons-react'
 
 type CarProps = {
     modelName: string;
@@ -10,10 +10,11 @@ type CarProps = {
 }
 
 export default function Car({ modelName, plateNumber, modelYear, totalService = 0 }: CarProps) {
+    const imageName = modelName.startsWith("Toyota") ? "Toyota" : modelName.startsWith("BMW") ? "BMW" : "Honda"
     return (
         <Paper shadow="md" p={"md"} >
             <Group w={"100%"} wrap='nowrap'>
-                <IconCar size={48} />
+                <Image src={`./assets/${imageName}.jfif`} w={86} />
                 <Stack gap={4} className='flex-grow'>
                     <Group justify={"space-between"} wrap='nowrap' >
                         <Text fw={"bold"} >{`${modelName} (${modelYear})`}</Text>

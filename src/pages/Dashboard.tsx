@@ -5,9 +5,9 @@ import { Link } from "@tanstack/react-router";
 export default function Dashboard() {
     return <div className="flex flex-col gap-4 h-full">
         <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }}>
-            <CostAnalyticsCard title="Total Spend" cost={850} />
-            <CostAnalyticsCard title="Avg Cost Per Service" cost={95} />
-            <CostAnalyticsCard title="Most Expensive Service" cost={110} serviceName="Full Service" />
+            <CostAnalyticsCard title="Total Spend" cost={850} icon="dollar" />
+            <CostAnalyticsCard title="Avg Cost Per Service" cost={95} icon="medium" />
+            <CostAnalyticsCard title="Most Expensive Service" cost={110} serviceName="Full Service" icon="expensive" />
         </SimpleGrid>
         <div className="xl:flex w-full gap-4 grow" >
             <Card className="xl:w-3/5" ></Card>
@@ -18,7 +18,7 @@ export default function Dashboard() {
             <Space h={12} />
             <SimpleGrid cols={{ base: 1, md: 2 }}>
                 <UpComingReservation carModel="Toyota Corolla 2019" plateNumber="AB-123-CD" serviceType="Tire Rotation" serviceDate="2024" cost={24} />
-                <UpComingReservation carModel="Toyota Corolla 2019" plateNumber="AB-123-CD" serviceType="Tire Rotation" serviceDate="2024" cost={24} />
+                <UpComingReservation carModel="Honda 2019" plateNumber="AB-123-CD" serviceType="Tire Rotation" serviceDate="2024" cost={24} />
             </SimpleGrid>
             <Space h={12} />
             <div className="self-center md:flex gap-3">

@@ -1,5 +1,4 @@
-import { Text, Paper, Group, Stack, Badge } from '@mantine/core';
-import { IconCar } from '@tabler/icons-react'
+import { Text, Paper, Group, Stack, Badge, Image } from '@mantine/core';
 
 type ReservationProps = {
     carModel: string;
@@ -13,11 +12,16 @@ type ReservationProps = {
 export default function Reservation({ carModel, plateNumber, serviceType, serviceDate, cost, state }: ReservationProps) {
 
     const cardStyle = state != "upcoming" ? "opacity-50" : ""
+    const carImageName = carModel.startsWith("Toyota") ? "Toyota" : carModel.startsWith("BMW") ? "BMW" : "Honda"
+    const imageName = `./assets/${serviceType.replaceAll(" ", "")}.png`
     return (
         <>
             <Paper shadow="xs" p={"md"} className={cardStyle} >
-                <Group >
-                    <IconCar size={48} />
+                <Group align='start' >
+                    <Stack>
+                        <Image src={`./assets/${carImageName}.jfif`} w={48} />
+                        <Image src={imageName} w={48} h={48} />
+                    </Stack>
                     <Stack gap={"xs"} className='flex-grow'>
                         <Stack gap={0}>
                             <Text fw={"bold"} >{carModel}</Text>

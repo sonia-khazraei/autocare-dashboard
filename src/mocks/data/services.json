@@ -74,7 +74,7 @@
         },
         {
             "id": "ac-service",
-            "name": "A/C Service",
+            "name": "AC Service",
             "description": "Inspect and refill air conditioning system",
             "basePrice": 119,
             "discountPercentage": 10,

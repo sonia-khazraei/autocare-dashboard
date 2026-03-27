@@ -1,5 +1,4 @@
-import { Text, Paper, Group, Stack } from '@mantine/core';
-import { IconCar } from '@tabler/icons-react'
+import { Text, Paper, Group, Stack, Image } from '@mantine/core';
 
 type UpComingReservationProps = {
     carModel: string;
@@ -9,25 +8,38 @@ type UpComingReservationProps = {
     cost: number
 }
 
-export default function UpComingReservation({ carModel, plateNumber, serviceType, serviceDate, cost }: UpComingReservationProps) {
-
+export default function UpComingReservation({ carModel, serviceType, serviceDate, cost }: UpComingReservationProps) {
+    const carImageName = carModel.startsWith("Toyota") ? "Toyota" : carModel.startsWith("BMW") ? "BMW" : "Honda"
+    const imageName = `${serviceType.replaceAll(" ", "")}`
     return (
         <>
-            <Paper shadow="xs" p={"xs"} className='w-full md:w-auto' >
+            <Paper shadow="xs" p={"xs"} className='w-full md:w-auto !bg-[#f5f5f5]' >
                 <Group wrap='nowrap' >
-                    <IconCar size={48} className='text-gray-500' />
+                    <Image
+                        src={`./assets/${carImageName}.jfif`}
+                        w={64}
+                        alt="Norway"
+                        className="m-2"
+                    />
                     <Stack gap={0} className='flex-grow'>
                         <Stack gap={0}>
                             <Group wrap='nowrap'>
                                 <Text fw={"bold whitespace-nowrap"} >{carModel}</Text>
                                 <Text py={2} px={8} bg='blue.1' className='rounded-sm'  >{`$${cost}`}</Text>
                             </Group>
-                            {/* <Text fz={"md"} >{plateNumber}</Text> */}
                         </Stack>
-                        <Stack gap={0}>
-                            <Text fz={"md"} c={"gray.6"}>{serviceType}</Text>
-                            <Text size='xs' c={"gray.5"}>{serviceDate}</Text>
-                        </Stack>
+                        <Group>
+                            <Stack gap={0}>
+                                <Text fz={"md"} c={"gray.6"}>{serviceType}</Text>
+                                <Text size='xs' c={"gray.5"}>{serviceDate}</Text>
+                            </Stack>
+                            <Image
+                                src={`./assets/${imageName}.png`}
+                                w={32}
+                                alt="Norway"
+                                className="m-2"
+                            />
+                        </Group>
 
                     </Stack>
                 </Group>

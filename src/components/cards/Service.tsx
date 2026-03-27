@@ -1,4 +1,4 @@
-import { Group, Card, Text, Image, SimpleGrid, Button, Space, Stack } from "@mantine/core";
+import { Group, Card, Text, Image, Button, Space, Stack } from "@mantine/core";
 import BookReservationModal from "../modals/BookReservationModal";
 import { useState } from "react";
 
@@ -15,27 +15,23 @@ type serviceProps = {
 export default function Service({ name, description, basePrice, discountPercentage, durationMinutes, category }: serviceProps) {
 
     const [opened, setOpened] = useState(false);
-
+    const imageName = `./assets/${name.replaceAll(" ", "")}.png`
     const finalPrice = basePrice - (basePrice * discountPercentage / 100)
     return (
         <>
             <BookReservationModal opened={opened} onClose={() => setOpened(false)} serviceName={name} cost={finalPrice} duration={durationMinutes} />
             <Card shadow="lg" padding="lg" radius="md" withBorder className="justify-between">
-                <Card.Section className="flex">
+                <Group wrap="nowrap" justify="space-between">
+                    <div>
+                        <Text fw={"bold"}>Service Name:</Text>
+                        <Text>{name}</Text>
+                    </div>
                     <Image
-                        src="./vite.svg"
-                        height={60}
-                        width={60}
-                        className="!w-1/2"
+                        src={imageName}
+                        w={64}
                         alt="Norway"
+                        className="m-2"
                     />
-                </Card.Section>
-                <SimpleGrid color="">
-
-                </SimpleGrid>
-                <Group >
-                    <Text fw={"bold"}>Service Name:</Text>
-                    <Text>{name}</Text>
                 </Group>
                 <Stack gap={0}>
                     <Text fw={"bold"}>Description:</Text>

@@ -1,17 +1,19 @@
-import { Group, Paper, Stack, Text } from "@mantine/core";
-import { IconAnalyze } from '@tabler/icons-react'
+import { Group, Paper, Stack, Text, Image } from "@mantine/core";
 
 type CostAnalyticsProps = {
     title: string;
     cost: number;
-    serviceName?: string
+    serviceName?: string;
+    icon: String;
 }
 
-export default function CostAnalyticsCard({ title, cost, serviceName }: CostAnalyticsProps) {
+export default function CostAnalyticsCard({ title, cost, serviceName, icon }: CostAnalyticsProps) {
     return (
-        <Paper>
-            <Group>
-                <IconAnalyze size={48} />
+        <Paper className="p-2">
+            <Group >
+                <Image src={`./assets/${icon}.svg`}
+                    w={48}
+                />
                 <Stack gap={8}>
                     <Text>{title}</Text>
                     <Group>
