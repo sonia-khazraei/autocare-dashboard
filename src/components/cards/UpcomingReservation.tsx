@@ -18,6 +18,7 @@ export default function UpComingReservation({ carModel, serviceType, serviceDate
                     <Image
                         src={`./assets/${carImageName}.jfif`}
                         w={64}
+                        h={52}
                         alt="Norway"
                         className="m-2"
                     />
@@ -36,6 +37,7 @@ export default function UpComingReservation({ carModel, serviceType, serviceDate
                             <Image
                                 src={`./assets/${imageName}.png`}
                                 w={32}
+                                mah={32}
                                 alt="Norway"
                                 className="m-2"
                             />

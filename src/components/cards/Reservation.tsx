@@ -19,7 +19,7 @@ export default function Reservation({ carModel, plateNumber, serviceType, servic
             <Paper shadow="xs" p={"md"} className={cardStyle} >
                 <Group align='start' >
                     <Stack>
-                        <Image src={`./assets/${carImageName}.jfif`} w={48} />
+                        <Image src={`./assets/${carImageName}.jfif`} w={48} h={40} />
                         <Image src={imageName} w={48} h={48} />
                     </Stack>
                     <Stack gap={"xs"} className='flex-grow'>

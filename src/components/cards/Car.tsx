@@ -14,7 +14,7 @@ export default function Car({ modelName, plateNumber, modelYear, totalService = 
     return (
         <Paper shadow="md" p={"md"} >
             <Group w={"100%"} wrap='nowrap'>
-                <Image src={`./assets/${imageName}.jfif`} w={86} />
+                <Image src={`./assets/${imageName}.jfif`} w={70} />
                 <Stack gap={4} className='flex-grow'>
                     <Group justify={"space-between"} wrap='nowrap' >
                         <Text fw={"bold"} >{`${modelName} (${modelYear})`}</Text>

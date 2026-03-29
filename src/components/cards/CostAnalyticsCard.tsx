@@ -13,6 +13,7 @@ export default function CostAnalyticsCard({ title, cost, serviceName, icon }: Co
             <Group >
                 <Image src={`./assets/${icon}.svg`}
                     w={48}
+                    mah={48}
                 />
                 <Stack gap={8}>
                     <Text>{title}</Text>

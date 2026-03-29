@@ -29,6 +29,7 @@ export default function Service({ name, description, basePrice, discountPercenta
                     <Image
                         src={imageName}
                         w={64}
+                        h={64}
                         alt="Norway"
                         className="m-2"
                     />

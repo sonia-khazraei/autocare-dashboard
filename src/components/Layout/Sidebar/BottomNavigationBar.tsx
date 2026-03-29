@@ -11,7 +11,7 @@ export default function BottomNavigationBar() {
                     activeProps={{ className: classes.active }}
                     className={`${classes.link} ${classes.bottomLink}`}
                     key={item.label} >
-                    <item.icon className={`${classes.linkIcon} ${classes.bottomLinkIcon}`} stroke={1.5} />
+                    <item.icon className={`${classes.linkIcon} ${classes.bottomLinkIcon}`} stroke={2} />
                     <span className={`text-xs ${classes.linkLabel}`}>{item.label}</span>
                 </Link>
             ))}

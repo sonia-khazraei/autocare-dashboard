@@ -10,7 +10,7 @@ export default function Sidebar() {
         <Link to={item.link}
             activeProps={{ className: classes.active }}
             className={classes.link} key={item.label} >
-            <item.icon className={classes.linkIcon} stroke={1.5} />
+            <item.icon className={classes.linkIcon} stroke={2} />
             <span>{item.label}</span>
         </Link>
     ));
@@ -19,7 +19,7 @@ export default function Sidebar() {
         <nav className={`!hidden md:!flex ${classes.navbar}`}>
             <div className={classes.navbarMain}>
                 <Group className={classes.header} justify="space-between">
-                    <Image w={150}
+                    <Image w={150} mah={50}
                         alt='Car Logo'
                         src="./CarLogo.JPG"
                     />
