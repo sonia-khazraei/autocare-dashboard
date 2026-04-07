@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import '@mantine/core/styles.css';
 import '@mantine/dates/styles.css';
+import '@mantine/charts/styles.css';
+
 import { RouterProvider } from '@tanstack/react-router';
 import { MantineProvider } from '@mantine/core';
 import { router } from './router';

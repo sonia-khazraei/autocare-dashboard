@@ -16,7 +16,7 @@ export default function Sidebar() {
     ));
 
     return (
-        <nav className={`!hidden md:!flex ${classes.navbar}`}>
+        <nav className={`!hidden md:!flex ${classes.navbar} w-1/5`}>
             <div className={classes.navbarMain}>
                 <Group className={classes.header} justify="space-between">
                     <Image w={150} mah={50}

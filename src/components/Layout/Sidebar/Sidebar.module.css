@@ -1,6 +1,6 @@
 .navbar {
     height: 100%;
-    width: 300px;
+    min-width: 200px;
     padding: var(--mantine-spacing-md);
     display: flex;
     flex-direction: column;
