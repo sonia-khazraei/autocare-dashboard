@@ -3,7 +3,12 @@ import { BarChart, PieChart } from "@mantine/charts"
 import CostAnalyticsCard from "../components/cards/CostAnalyticsCard";
 import UpComingReservation from "../components/cards/UpcomingReservation";
 import { Link } from "@tanstack/react-router";
+import { GetAvgCostPerService, GetMostExpensiveService, GetTotalCost } from "../lib/Util";
 export default function Dashboard() {
+
+    const mostEspensive = GetMostExpensiveService()
+    const avgCost = GetAvgCostPerService();
+    const totalCost = GetTotalCost()
     const data = [
         { name: 'Jan', maintenance: 4000, inspection: 2400, diagnostics: 3400, repair: 1200 },
         { name: 'Feb', maintenance: 3000, inspection: 1398, diagnostics: 3400, repair: 2300 },
@@ -18,9 +23,9 @@ export default function Dashboard() {
 
     return <div className="flex flex-col gap-4 h-full">
         <SimpleGrid cols={{ base: 1, lg: 3 }}>
-            <CostAnalyticsCard title="Total Spend" cost={850} icon="dollar" />
-            <CostAnalyticsCard title="Avg Cost Per Service" cost={95} icon="medium" />
-            <CostAnalyticsCard title="Most Expensive Service" cost={110} serviceName="Full Service" icon="expensive" />
+            <CostAnalyticsCard title="Total Spend" cost={totalCost} icon="dollar" />
+            <CostAnalyticsCard title="Avg Cost Per Service" cost={avgCost} icon="medium" />
+            <CostAnalyticsCard title="Most Expensive Service" cost={mostEspensive?.price} serviceName={mostEspensive?.serviceId} icon="expensive" />
         </SimpleGrid>
         <div className="flex flex-col md:flex-row w-full gap-4 xl:grow" >
             <Card className="w-full md:!w-2/3 justify-center items-center">

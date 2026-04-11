@@ -6,6 +6,7 @@
             "serviceId": "oil-change",
             "scheduledDate": "2024-03-18",
             "status": "upcoming",
+            "price":"79",
             "createdAt": "2024-03-01"
         },
         {
@@ -14,6 +15,7 @@
             "serviceId": "full-service",
             "scheduledDate": "2024-02-10",
             "status": "completed",
+            "price":"199",
             "createdAt": "2024-01-25"
         },
         {
@@ -22,6 +24,7 @@
             "serviceId": "brake-inspection",
             "scheduledDate": "2024-01-05",
             "status": "completed",
+            "price":"49",
             "createdAt": "2023-12-20"
         },
         {
@@ -30,6 +33,7 @@
             "serviceId": "tire-rotation",
             "scheduledDate": "2024-04-02",
             "status": "upcoming",
+            "price":"39",
             "createdAt": "2024-03-10"
         },
         {
@@ -38,6 +42,7 @@
             "serviceId": "engine-diagnostics",
             "scheduledDate": "2023-11-15",
             "status": "completed",
+            "price":"99",
             "createdAt": "2023-11-01"
         },
         {
@@ -46,6 +51,7 @@
             "serviceId": "battery-replacement",
             "scheduledDate": "2023-10-08",
             "status": "cancelled",
+            "price":"129",
             "createdAt": "2023-09-25"
         }
     ]
