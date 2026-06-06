@@ -33,7 +33,7 @@ export default function Cars() {
 
             </Modal>
             <Stack>
-                {myCars.cars.map(c => <Car modelName={`${c.brand} ${c.model}`} modelYear={c.year}
+                {myCars.map(c => <Car modelName={`${c.brand} ${c.model}`} modelYear={c.year}
                     plateNumber={c.plateNumber} totalService={c.totalServices} />)}
             </Stack>
             <Space h={24} />

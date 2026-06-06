@@ -9,6 +9,9 @@ import { RouterProvider } from '@tanstack/react-router';
 import { MantineProvider } from '@mantine/core';
 import { router } from './router';
 import { ModalsProvider } from '@mantine/modals';
+import { SeedDatabase } from './lib/Util';
+
+SeedDatabase()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

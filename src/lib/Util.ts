@@ -8,17 +8,46 @@ import type {
   PieChartByModel,
   PieChartData,
   Category,
+  Car,
+  Service,
+  Reservation,
 } from "../types/global";
 
+export function SeedDatabase() {
+  if (!localStorage.getItem("cars")) {
+    localStorage.setItem("cars", JSON.stringify(carsData.cars));
+  }
+
+  if (!localStorage.getItem("services")) {
+    localStorage.setItem("services", JSON.stringify(servicesData.services));
+  }
+
+  if (!localStorage.getItem("reservations")) {
+    localStorage.setItem(
+      "reservations",
+      JSON.stringify(reservationsData.reservations),
+    );
+  }
+}
+
 export function GetMyCars() {
-  return carsData;
+  const data = JSON.parse(localStorage.getItem("cars") ?? "[]");
+  return data as Car[];
 }
 
 export function GetServices() {
-  return servicesData;
+  const data = JSON.parse(localStorage.getItem("services") ?? "[]");
+  return data as Service[];
 }
+
+export function GetReservations() {
+  const data = JSON.parse(localStorage.getItem("reservations") ?? "[]");
+  return data as Reservation[];
+}
+
 export function GetTotalCost() {
-  const completedReservations = reservationsData.reservations
+  const reservations = GetReservations();
+  const completedReservations = reservations
     .filter((r) => r.status == "completed")
     .map((r) => r.price);
 
@@ -34,7 +63,8 @@ export function GetTotalCost() {
 }
 
 export function GetAvgCostPerService() {
-  const completedReservations = reservationsData.reservations
+  const reservations = GetReservations();
+  const completedReservations = reservations
     .filter((r) => r.status == "completed")
     .map((r) => r.price);
 
@@ -45,9 +75,8 @@ export function GetAvgCostPerService() {
 }
 
 export function GetMostExpensiveService() {
-  const reservations = reservationsData.reservations.filter(
-    (r) => r.status == "completed",
-  );
+  const data = GetReservations();
+  const reservations = data.filter((r) => r.status == "completed");
   if (!reservations || reservations.length === 0) {
     return null;
   }
@@ -67,13 +96,17 @@ export function GetMostExpensiveService() {
 }
 
 export function GetReservationsWithDetails() {
-  const carsById = new Map(carsData.cars.map((car) => [car.id, car]));
+  const cars = GetMyCars();
+  const services = GetServices();
+  const reservations = GetReservations();
+
+  const carsById = new Map(cars.map((car) => [car.id, car]));
 
   const servicesById = new Map(
-    servicesData.services.map((service) => [service.id, service]),
+    services.map((service) => [service.id, service]),
   );
 
-  const reservations = reservationsData.reservations.map((reservation) => {
+  const reservationsWithDetails = reservations.map((reservation) => {
     const car = carsById.get(reservation.carId);
     const service = servicesById.get(reservation.serviceId);
     if (!car) {
@@ -93,7 +126,7 @@ export function GetReservationsWithDetails() {
     };
   });
 
-  return reservations.sort(
+  return reservationsWithDetails.sort(
     (a, b) =>
       new Date(b.scheduledDate).getTime() - new Date(a.scheduledDate).getTime(),
   );

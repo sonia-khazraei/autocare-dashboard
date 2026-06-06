@@ -14,7 +14,7 @@ interface ModalProps {
 
 export default function BookReservationModal({ opened, onClose, serviceName, cost, duration }: ModalProps) {
     const data = GetMyCars()
-    const myCars = data.cars.map(c => ({ value: c.id, label: c.brand + " " + c.model + " " + c.year }));
+    const myCars = data.map(c => ({ value: c.id, label: c.brand + " " + c.model + " " + c.year }));
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {

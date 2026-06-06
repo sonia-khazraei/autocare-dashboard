@@ -5,10 +5,10 @@ import { GetServices } from "../lib/Util";
 
 export default function BookService() {
     const data = GetServices()
-    const list = new Set(data.services.map(s => s.category))
+    const list = new Set(data.map(s => s.category))
     const categories = ["All", ...list]
     const [viewMode, setViewMode] = useState("All");
-    const services = viewMode != "All" ? data.services.filter(s => s.category == viewMode) : data.services
+    const services = viewMode != "All" ? data.filter(s => s.category == viewMode) : data
     return (
         <div>
             <Box className="!fixed z-1 w-full bg-[#f5f5f5]">
