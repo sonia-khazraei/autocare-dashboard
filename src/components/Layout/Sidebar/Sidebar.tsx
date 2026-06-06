@@ -11,7 +11,7 @@ export default function Sidebar() {
             activeProps={{ className: classes.active }}
             className={classes.link} key={item.label} >
             <item.icon className={classes.linkIcon} stroke={2} />
-            <span>{item.label}</span>
+            <span className={classes.linkLabel}>{item.label}</span>
         </Link>
     ));
 

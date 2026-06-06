@@ -4,12 +4,12 @@ type ReservationProps = {
     carModel: string;
     plateNumber: string;
     serviceType: string;
-    serviceDate: string;
+    scheduledDate: string;
     cost: number;
     state: string;
 }
 
-export default function Reservation({ carModel, plateNumber, serviceType, serviceDate, cost, state }: ReservationProps) {
+export default function Reservation({ carModel, plateNumber, serviceType, scheduledDate, cost, state }: ReservationProps) {
 
     const cardStyle = state != "upcoming" ? "opacity-50" : ""
     const carImageName = carModel.startsWith("Toyota") ? "Toyota" : carModel.startsWith("BMW") ? "BMW" : "Honda"
@@ -29,7 +29,7 @@ export default function Reservation({ carModel, plateNumber, serviceType, servic
                         </Stack>
                         <Stack gap={0}>
                             <Text fz={"md"} >{serviceType}</Text>
-                            <Text size='xs' c={"gray.6"}>{serviceDate}</Text>
+                            <Text size='xs' c={"gray.6"}>{scheduledDate}</Text>
                         </Stack>
                         <Text py={2} px={8}  >{`$${cost}`}</Text>
                         <Badge size="lg" radius="md" bg={state == "cancelled" ? "red" : state == "upcoming" ? "green" : "blue"}>{state}</Badge>

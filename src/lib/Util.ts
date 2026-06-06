@@ -1,6 +1,14 @@
 import reservationsData from "../mocks/data/reservations.json";
 import carsData from "../mocks/data/my-cars.json";
 import servicesData from "../mocks/data/services.json";
+import type {
+  ReservationDetails,
+  GroupedReservationsByYear,
+  YearModelCategoryData,
+  PieChartByModel,
+  PieChartData,
+  Category,
+} from "../types/global";
 
 export function GetTotalCost() {
   const completedReservations = reservationsData.reservations
@@ -26,7 +34,7 @@ export function GetAvgCostPerService() {
   const sum = GetTotalCost();
   const average = sum / completedReservations.length;
 
-  return average.toFixed(2);
+  return Number(average.toFixed(2));
 }
 
 export function GetMostExpensiveService() {
@@ -73,8 +81,8 @@ export function GetReservationsWithDetails() {
     }
     return {
       ...reservation,
-      car,
-      service,
+      car: car,
+      service: service,
     };
   });
 
@@ -82,4 +90,203 @@ export function GetReservationsWithDetails() {
     (a, b) =>
       new Date(b.scheduledDate).getTime() - new Date(a.scheduledDate).getTime(),
   );
+}
+
+export function GroupReservationsByYear(
+  reservations: ReservationDetails[],
+): GroupedReservationsByYear[] {
+  const grouped = reservations.reduce<Record<string, ReservationDetails[]>>(
+    (acc, reservation) => {
+      const year = new Date(reservation.scheduledDate).getFullYear().toString();
+
+      if (!acc[year]) {
+        acc[year] = [];
+      }
+
+      acc[year].push(reservation);
+
+      return acc;
+    },
+    {},
+  );
+
+  return Object.entries(grouped)
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([year, reservations]) => ({
+      year,
+      reservations,
+    }));
+}
+
+export function BuildCostByCategoryChart(
+  reservations: ReservationDetails[],
+): any[] {
+  const grouped: Record<string, any> = {};
+
+  for (const r of reservations) {
+    const year = new Date(r.scheduledDate).getFullYear().toString();
+    const category = r.service.category;
+    const cost = Number(r.price);
+
+    // init year bucket
+    if (!grouped[year]) {
+      grouped[year] = {
+        name: year,
+        maintenance: 0,
+        inspection: 0,
+        diagnostics: 0,
+        repair: 0,
+      };
+    }
+
+    grouped[year][category] += cost;
+  }
+
+  return Object.values(grouped).sort((a, b) => Number(a.name) - Number(b.name));
+}
+
+export function BuildNestedCostByYearModel(
+  reservations: ReservationDetails[],
+): YearModelCategoryData[] {
+  const grouped: Record<string, YearModelCategoryData> = {};
+
+  for (const r of reservations) {
+    const year = new Date(r.scheduledDate).getFullYear().toString();
+    const model = r.car.model;
+    const category = r.service.category;
+    const cost = Number(r.price);
+
+    // init year
+    if (!grouped[year]) {
+      grouped[year] = {
+        name: year,
+        data: {},
+      };
+    }
+
+    // init model
+    if (!grouped[year].data[model]) {
+      grouped[year].data[model] = {
+        maintenance: 0,
+        inspection: 0,
+        diagnostics: 0,
+        repair: 0,
+      };
+    }
+
+    // accumulate
+    grouped[year].data[model][category] += cost;
+  }
+
+  return Object.values(grouped).sort((a, b) => Number(a.name) - Number(b.name));
+}
+
+export function BuildPieChartByCarModel(
+  reservations: ReservationDetails[],
+): PieChartByModel {
+  const result: Record<string, Record<Category, number>> = {};
+
+  for (const r of reservations) {
+    const model = r.car.model;
+    const category = r.service.category as Category;
+    const cost = Number(r.price);
+
+    if (!result[model]) {
+      result[model] = {
+        maintenance: 0,
+        inspection: 0,
+        diagnostics: 0,
+        repair: 0,
+      };
+    }
+
+    result[model][category] += cost;
+  }
+
+  // convert to pie chart format
+  const output: PieChartByModel = {};
+
+  for (const model in result) {
+    output[model] = Object.entries(result[model]).map(([name, value]) => ({
+      name: name as Category,
+      value,
+      color: categoryColors[name as Category],
+    }));
+  }
+
+  return output;
+}
+
+export function BuildPieChartByService(
+  reservations: ReservationDetails[],
+): PieChartData[] {
+  const totals: Record<string, number> = {};
+
+  for (const r of reservations) {
+    const serviceName = r.service.name;
+    const cost = Number(r.price);
+
+    if (!totals[serviceName]) {
+      totals[serviceName] = 0;
+    }
+
+    totals[serviceName] += cost;
+  }
+
+  return Object.entries(totals)
+    .map(([name, value]) => ({
+      name: name as Category,
+      value,
+      color: categoryColors[name as Category],
+    }))
+    .sort((a, b) => b.value - a.value); // optional: biggest first
+}
+
+export function BuildPieChartByServiceYear(
+  reservations: ReservationDetails[],
+  year: number,
+) {
+  return BuildPieChartByService(
+    reservations.filter(
+      (r) => new Date(r.scheduledDate).getFullYear() === year,
+    ),
+  );
+}
+
+export function BuildPieChartByServiceModel(
+  reservations: ReservationDetails[],
+  model: string,
+) {
+  return BuildPieChartByService(
+    reservations.filter((r) => r.car.model === model),
+  );
+}
+
+const categoryColors: Record<Category, string> = {
+  maintenance: "blue.3",
+  inspection: "red.3",
+  diagnostics: "orange.3",
+  repair: "green.4",
+};
+
+export function BuildCategoryPieChart(
+  reservations: ReservationDetails[],
+): PieChartData[] {
+  const totals: Record<Category, number> = {
+    maintenance: 0,
+    inspection: 0,
+    diagnostics: 0,
+    repair: 0,
+  };
+
+  for (const reservation of reservations) {
+    const category = reservation.service.category as Category;
+    totals[category] += Number(reservation.price);
+  }
+
+  return Object.entries(totals).map(([name, value]) => ({
+    name: name as Category,
+    value,
+    color: categoryColors[name as Category],
+  }));
 }

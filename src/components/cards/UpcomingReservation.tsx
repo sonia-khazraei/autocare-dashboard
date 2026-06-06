@@ -4,11 +4,11 @@ type UpComingReservationProps = {
     carModel: string;
     plateNumber: string;
     serviceType: string;
-    serviceDate: string;
+    scheduledDate: string;
     cost: number
 }
 
-export default function UpComingReservation({ carModel, serviceType, serviceDate, cost }: UpComingReservationProps) {
+export default function UpComingReservation({ carModel, serviceType, scheduledDate, cost }: UpComingReservationProps) {
     const carImageName = carModel.startsWith("Toyota") ? "Toyota" : carModel.startsWith("BMW") ? "BMW" : "Honda"
     const imageName = `${serviceType.replaceAll(" ", "")}`
     return (
@@ -32,7 +32,7 @@ export default function UpComingReservation({ carModel, serviceType, serviceDate
                         <Group>
                             <Stack gap={0}>
                                 <Text fz={"md"} c={"gray.6"}>{serviceType}</Text>
-                                <Text size='xs' c={"gray.5"}>{serviceDate}</Text>
+                                <Text size='xs' c={"gray.5"}>{scheduledDate}</Text>
                             </Stack>
                             <Image
                                 src={`./assets/${imageName}.png`}

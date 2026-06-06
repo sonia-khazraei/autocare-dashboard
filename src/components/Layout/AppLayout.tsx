@@ -8,7 +8,7 @@ import BottomNavigationBar from "./Sidebar/BottomNavigationBar"
 
 
 
-export default function AppLayout({ children }: WithChildren) {
+export default function Layout({ children }: WithChildren) {
     return (
         <Fragment>
             <div className="h-full w-full flex flex-row">

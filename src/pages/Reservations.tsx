@@ -16,7 +16,7 @@ export default function Reservations() {
             >
                 {reservations.map(r => (<Reservation carModel={r.car.brand + " " + r.car.model + " " + r.car.year}
                     plateNumber={r.car.plateNumber} serviceType={r.service.name}
-                    serviceDate={r.scheduledDate} cost={r.service.basePrice} state={r.status} />))}
+                    scheduledDate={r.scheduledDate} cost={r.service.basePrice} state={r.status} />))}
             </SimpleGrid>
         </>
     )
