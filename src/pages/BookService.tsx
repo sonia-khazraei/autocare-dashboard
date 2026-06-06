@@ -1,13 +1,14 @@
 import { SegmentedControl, SimpleGrid, Space, Box } from "@mantine/core";
 import Service from "../components/cards/Service";
-import servicesData from '../mocks/data/services.json';
 import { useState } from "react";
+import { GetServices } from "../lib/Util";
 
 export default function BookService() {
-    const list = new Set(servicesData.services.map(s => s.category))
+    const data = GetServices()
+    const list = new Set(data.services.map(s => s.category))
     const categories = ["All", ...list]
     const [viewMode, setViewMode] = useState("All");
-    const services = viewMode != "All" ? servicesData.services.filter(s => s.category == viewMode) : servicesData.services
+    const services = viewMode != "All" ? data.services.filter(s => s.category == viewMode) : data.services
     return (
         <div>
             <Box className="!fixed z-1 w-full bg-[#f5f5f5]">

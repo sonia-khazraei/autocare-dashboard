@@ -2,9 +2,10 @@ import { Button, Stack, Modal, TextInput, Select, Space } from "@mantine/core";
 import Car from "../components/cards/Car";
 import { IconPlus } from '@tabler/icons-react'
 import { useDisclosure } from '@mantine/hooks';
-import myCars from "../mocks/data/my-cars.json"
+import { GetMyCars } from "../lib/Util";
 
 export default function Cars() {
+    const myCars = GetMyCars()
     const [opened, { open, close }] = useDisclosure(false);
     return (
         <>

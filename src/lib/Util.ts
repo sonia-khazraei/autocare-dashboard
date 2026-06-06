@@ -10,6 +10,13 @@ import type {
   Category,
 } from "../types/global";
 
+export function GetMyCars() {
+  return carsData;
+}
+
+export function GetServices() {
+  return servicesData;
+}
 export function GetTotalCost() {
   const completedReservations = reservationsData.reservations
     .filter((r) => r.status == "completed")

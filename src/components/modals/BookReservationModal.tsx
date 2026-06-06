@@ -2,7 +2,7 @@ import { Button, Select, Space, Modal, Group, Text } from "@mantine/core";
 import { IconCalendarPlus } from "@tabler/icons-react";
 import { DateTimePicker } from '@mantine/dates';
 import { useForm } from "@mantine/form";
-import data from "../../mocks/data/my-cars.json"
+import { GetMyCars } from "../../lib/Util";
 
 interface ModalProps {
     opened: boolean;
@@ -13,7 +13,7 @@ interface ModalProps {
 }
 
 export default function BookReservationModal({ opened, onClose, serviceName, cost, duration }: ModalProps) {
-
+    const data = GetMyCars()
     const myCars = data.cars.map(c => ({ value: c.id, label: c.brand + " " + c.model + " " + c.year }));
     const form = useForm({
         mode: 'uncontrolled',
