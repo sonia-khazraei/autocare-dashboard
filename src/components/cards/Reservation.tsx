@@ -12,7 +12,7 @@ type ReservationProps = {
 export default function Reservation({ carModel, plateNumber, serviceType, scheduledDate, cost, state }: ReservationProps) {
 
     const cardStyle = state != "upcoming" ? "opacity-50" : ""
-    const carImageName = carModel.startsWith("Toyota") ? "Toyota" : carModel.startsWith("BMW") ? "BMW" : "Honda"
+    const carImageName = carModel.startsWith("Toyota") ? "Toyota" : carModel.startsWith("BMW") ? "BMW" : "Hyundai"
     const imageName = `./assets/${serviceType.replaceAll(" ", "")}.png`
     return (
         <>

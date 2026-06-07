@@ -90,7 +90,7 @@ export default function Dashboard() {
             <Space h={12} />
             <SimpleGrid cols={{ base: 1, md: 2 }}>
                 <UpComingReservation carModel="Toyota Corolla 2019" plateNumber="AB-123-CD" serviceType="Tire Rotation" scheduledDate="2024" cost={24} />
-                <UpComingReservation carModel="Honda 2019" plateNumber="AB-123-CD" serviceType="Oil Change" scheduledDate="2024" cost={24} />
+                <UpComingReservation carModel="Hyundai 2019" plateNumber="AB-123-CD" serviceType="Oil Change" scheduledDate="2024" cost={24} />
             </SimpleGrid>
             <Space h={12} />
             <div className="self-center md:flex gap-3">

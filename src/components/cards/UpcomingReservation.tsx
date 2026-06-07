@@ -9,14 +9,14 @@ type UpComingReservationProps = {
 }
 
 export default function UpComingReservation({ carModel, serviceType, scheduledDate, cost }: UpComingReservationProps) {
-    const carImageName = carModel.startsWith("Toyota") ? "Toyota" : carModel.startsWith("BMW") ? "BMW" : "Honda"
+    const carImageName = carModel.startsWith("Toyota") ? "Toyota.jfif" : carModel.startsWith("BMW") ? "BMW.jfif" : "Hyundai.png"
     const imageName = `${serviceType.replaceAll(" ", "")}`
     return (
         <>
             <Paper shadow="xs" p={"xs"} className='w-full md:w-auto !bg-[#f5f5f5]' >
                 <Group wrap='nowrap' >
                     <Image
-                        src={`./assets/${carImageName}.jfif`}
+                        src={`./assets/${carImageName}`}
                         w={64}
                         h={52}
                         alt="Norway"
