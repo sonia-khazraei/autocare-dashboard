@@ -12,7 +12,7 @@ export default function Dashboard() {
     const mostEspensive = GetMostExpensiveService()
     const avgCost = GetAvgCostPerService();
     const totalCost = GetTotalCost()
-    const reservations = GetReservationsWithDetails()
+    const reservations = GetReservationsWithDetails().filter(re => re.status != "upcoming")
 
     const data = BuildCostByCategoryChart(reservations)
     const dataPie = BuildCategoryPieChart(reservations)
