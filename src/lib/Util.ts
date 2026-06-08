@@ -61,6 +61,9 @@ export function SaveCars(cars: Car[]) {
   localStorage.setItem("cars", JSON.stringify(cars));
 }
 
+export function SaveReservations(reservations: Reservation[]) {
+  localStorage.setItem("reservations", JSON.stringify(reservations));
+}
 
 export function GetTotalCost() {
   const reservations = GetReservations();
@@ -384,3 +387,22 @@ export function DeleteCarById(carId: string): Car[] {
   return updatedCars;
 }
 
+export function DeleteReservationById(id: string): ReservationDetails[] {
+  const data = localStorage.getItem("reservations");
+
+  if (!data) return [];
+
+  let reservations: ReservationDetails[] = [];
+
+  try {
+    reservations = JSON.parse(data) as ReservationDetails[];
+  } catch {
+    return [];
+  }
+
+  const updatedReservations = reservations.filter((res) => res.id !== id);
+
+  localStorage.setItem("reservations", JSON.stringify(updatedReservations));
+
+  return updatedReservations;
+}

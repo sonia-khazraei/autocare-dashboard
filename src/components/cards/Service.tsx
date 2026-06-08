@@ -12,14 +12,14 @@ type serviceProps = {
     category: string;
 }
 
-export default function Service({ name, description, basePrice, discountPercentage, durationMinutes, category }: serviceProps) {
-
+export default function Service(currentService: serviceProps) {
+    const { name, description, basePrice, discountPercentage, durationMinutes, category } = currentService
     const [opened, setOpened] = useState(false);
     const imageName = `./assets/${name.replaceAll(" ", "")}.png`
     const finalPrice = basePrice - (basePrice * discountPercentage / 100)
     return (
-        <>
-            <BookReservationModal opened={opened} onClose={() => setOpened(false)} serviceName={name} cost={finalPrice} duration={durationMinutes} />
+        <div key={currentService.id}>
+            <BookReservationModal opened={opened} onClose={() => setOpened(false)} service={currentService} cost={finalPrice} />
             <Card shadow="lg" padding="lg" radius="md" withBorder className="justify-between">
                 <Group wrap="nowrap" justify="space-between">
                     <div>
@@ -56,6 +56,6 @@ export default function Service({ name, description, basePrice, discountPercenta
                 <Space h={16} />
                 <Button size="sm" onClick={() => setOpened(true)}>book</Button>
             </Card>
-        </>
+        </div>
     )
 }

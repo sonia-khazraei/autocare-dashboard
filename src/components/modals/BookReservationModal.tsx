@@ -2,36 +2,57 @@ import { Button, Select, Space, Modal, Group, Text } from "@mantine/core";
 import { IconCalendarPlus } from "@tabler/icons-react";
 import { DateTimePicker } from '@mantine/dates';
 import { useForm } from "@mantine/form";
-import { GetMyCars } from "../../lib/Util";
+import { GetMyCars, GetReservations, SaveReservations } from "../../lib/Util";
+import type { Reservation, Service } from "../../types/global";
 
 interface ModalProps {
     opened: boolean;
     onClose: () => void;
-    serviceName: string;
+    service: Service;
     cost: number;
-    duration: number;
 }
 
-export default function BookReservationModal({ opened, onClose, serviceName, cost, duration }: ModalProps) {
+export default function BookReservationModal({ opened, onClose, cost, service }: ModalProps) {
     const data = GetMyCars()
     const myCars = data.map(c => ({ value: c.id, label: c.brand + " " + c.model + " " + c.year }));
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
             carModel: '',
-            ServiceType: serviceName,
+            serviceId: service.id,
+            ServiceType: service.name,
             cost: cost,
-            duration: duration,
+            duration: service.durationMinutes,
             dateTime: '',
         },
 
     });
+
+    const handleAddReservation = () => {
+
+        const newReservation: Reservation = {
+            id: crypto.randomUUID(),
+            serviceId: form.values.serviceId,
+            carId: form.values.carModel,
+            scheduledDate: form.values.dateTime,
+            price: form.values.cost.toString(),
+            status: "upcoming",
+            createdAt: new Date().toISOString().split('T')[0]
+
+        };
+
+        const reservations = GetReservations();
+        const updatedReservations = [...reservations, newReservation]
+        SaveReservations(updatedReservations);
+        onClose()
+    };
+
     return (
         <Modal opened={opened} onClose={onClose} title="Book Service">
-            <form onSubmit={form.onSubmit((values) => console.log(values))} className="w-full h-full bg-white pt-2 p-6">
+            <form onSubmit={form.onSubmit(() => handleAddReservation())} className="w-full h-full bg-white pt-2 p-6">
                 <Group >
                     <Text fw={"bold"}>Service Name:</Text>
-                    <Text>{serviceName}</Text>
+                    <Text>{service.name}</Text>
                 </Group>
 
                 <Group>
@@ -41,7 +62,7 @@ export default function BookReservationModal({ opened, onClose, serviceName, cos
                 <Group>
                     <Text fw={"bold"}>Duration:</Text>
                     <Space w={24} />
-                    <Text>{`${duration} min`} </Text>
+                    <Text>{`${service.durationMinutes} min`} </Text>
                 </Group>
                 <Space h={12} />
 
@@ -54,9 +75,9 @@ export default function BookReservationModal({ opened, onClose, serviceName, cos
                     {...form.getInputProps('carModel')}
                 />
                 <Space h={12} />
-                <DateTimePicker label="Pick date and time" placeholder="Pick date and time" {...form.getInputProps('dateTime')} />
+                <DateTimePicker minDate={new Date()} label="Pick date and time" placeholder="Pick date and time" {...form.getInputProps('dateTime')} />
                 <Space h={24} />
-                <Button leftSection={<IconCalendarPlus size={24} />} >Book Service</Button>
+                <Button leftSection={<IconCalendarPlus size={24} />} type="submit">Book Service</Button>
             </form>
         </Modal>
     )
