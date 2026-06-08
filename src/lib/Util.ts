@@ -1,5 +1,6 @@
 import reservationsData from "../mocks/data/reservations.json";
 import carsData from "../mocks/data/my-cars.json";
+import supportedCars from "../mocks/data/supported-cars.json";
 import servicesData from "../mocks/data/services.json";
 import type {
   ReservationDetails,
@@ -11,11 +12,17 @@ import type {
   Car,
   Service,
   Reservation,
+  BrandGroup,
+  SelectItem,
 } from "../types/global";
 
 export function SeedDatabase() {
   if (!localStorage.getItem("cars")) {
     localStorage.setItem("cars", JSON.stringify(carsData.cars));
+  }
+
+  if (!localStorage.getItem("supported-cars")) {
+    localStorage.setItem("supported-cars", JSON.stringify(supportedCars));
   }
 
   if (!localStorage.getItem("services")) {
@@ -44,6 +51,16 @@ export function GetReservations() {
   const data = JSON.parse(localStorage.getItem("reservations") ?? "[]");
   return data as Reservation[];
 }
+
+export function GetSupportedCars() {
+  const data = JSON.parse(localStorage.getItem("supported-cars") ?? "[]");
+  return data as BrandGroup[];
+}
+
+export function SaveCars(cars: Car[]) {
+  localStorage.setItem("cars", JSON.stringify(cars));
+}
+
 
 export function GetTotalCost() {
   const reservations = GetReservations();
@@ -330,3 +347,40 @@ export function BuildCategoryPieChart(
     color: categoryColors[name as Category],
   }));
 }
+
+export function GetCarModles(): SelectItem[] {
+  const data = GetSupportedCars();
+  return data.flatMap((brand) =>
+    brand.models.map((model) => {
+      const value = `${brand.brand}-${model.name}`
+        .toLowerCase()
+        .replace(/\s+/g, "-");
+
+      return {
+        value,
+        label: `${brand.brand} ${model.name}`,
+      };
+    }),
+  );
+}
+
+export function DeleteCarById(carId: string): Car[] {
+  const data = localStorage.getItem("cars");
+
+  if (!data) return [];
+
+  let cars: Car[] = [];
+
+  try {
+    cars = JSON.parse(data) as Car[];
+  } catch {
+    return [];
+  }
+
+  const updatedCars = cars.filter((car) => car.id !== carId);
+
+  localStorage.setItem("cars", JSON.stringify(updatedCars));
+
+  return updatedCars;
+}
+

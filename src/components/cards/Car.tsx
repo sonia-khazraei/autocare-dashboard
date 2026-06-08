@@ -6,10 +6,11 @@ type CarProps = {
     plateNumber: string;
     modelYear: number;
     totalService?: number;
-
+    id: string;
+    onDelete: (id: string) => void;
 }
 
-export default function Car({ modelName, plateNumber, modelYear, totalService = 0 }: CarProps) {
+export default function Car({ modelName, plateNumber, modelYear, totalService = 0, id, onDelete }: CarProps) {
     const imageName = modelName.startsWith("Toyota") ? "Toyota.jfif" : modelName.startsWith("BMW") ? "BMW.jfif" : "Hyundai.png"
     return (
         <Paper shadow="md" p={"md"} >
@@ -29,7 +30,7 @@ export default function Car({ modelName, plateNumber, modelYear, totalService = 
                         <Group wrap='nowrap' className=''>
                             <Button size='sm'>Edit</Button>
                             <ActionIcon variant="subtle" color="red" aria-label="Delete Car" >
-                                <IconTrash />
+                                <IconTrash onClick={() => onDelete(id)} />
                             </ActionIcon>
                         </Group>
                     </Group>

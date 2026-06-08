@@ -70,3 +70,17 @@ export type ReservationDetails = Reservation & {
   car: Car;
   service: Service;
 };
+
+export type Model = {
+  name: string;
+};
+
+export type BrandGroup = {
+  brand: string;
+  models: Model[];
+};
+
+export type SelectItem = {
+  value: string;
+  label: string;
+};
