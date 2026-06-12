@@ -118,7 +118,8 @@ export default function Cars() {
 
                 </Stack>
             </Modal>
-            <Stack>
+
+            <Stack align="center"  >
                 {cars.map(c => <Car modelName={`${c.brand} ${c.model}`} modelYear={c.year}
                     plateNumber={c.plateNumber} totalService={c.totalServices} id={c.id} onDelete={() => {
                         const updatedCars = DeleteCarById(c.id)
@@ -126,7 +127,7 @@ export default function Cars() {
                     }} />)}
             </Stack>
             <Space h={32} />
-            <div className="w-full bg-[#eee] py-2 fixed bottom-[70px] md:bottom-0">
+            <div className="w-full bg-neutral-100 py-2 fixed bottom-[70px] md:bottom-[10px]">
                 <Button leftSection={<IconPlus size={16} />} className="" onClick={open} >Add New Car</Button>
             </div>
         </div>

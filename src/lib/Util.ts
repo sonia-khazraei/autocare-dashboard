@@ -37,6 +37,11 @@ export function SeedDatabase() {
   }
 }
 
+export function hasReservations(carId: string): boolean {
+  const reservations = GetReservations();
+  return reservations.some((reservation) => reservation.carId === carId);
+}
+
 export function GetMyCars() {
   const data = JSON.parse(localStorage.getItem("cars") ?? "[]");
   return data as Car[];

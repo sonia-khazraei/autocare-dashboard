@@ -29,21 +29,19 @@ export function ConfirmModal({
             centered
         >
             <Text mb="lg">{message}</Text>
-
             <Group justify="flex-end">
-                <Button
-                    variant="default"
-                    onClick={onClose}
-                >
-                    {cancelLabel}
-                </Button>
-
                 <Button
                     color="red"
                     onClick={onConfirm}
                     loading={loading}
                 >
                     {confirmLabel}
+                </Button>
+                <Button
+                    variant="default"
+                    onClick={onClose}
+                >
+                    {cancelLabel}
                 </Button>
             </Group>
         </Modal>
