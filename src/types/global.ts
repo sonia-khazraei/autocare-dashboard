@@ -33,7 +33,7 @@ export type Car = {
   mileage: number;
   color: string;
   createdAt: string;
-  totalServices: number;
+  totalServices?: number;
 };
 
 export type Service = {

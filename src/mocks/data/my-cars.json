@@ -9,8 +9,7 @@
             "engineType": "petrol",
             "mileage": 45000,
             "color": "White",
-            "createdAt": "2023-06-15",
-            "totalServices": 3
+            "createdAt": "2023-06-15"
         },
         {
             "id": "car-2",
@@ -21,8 +20,8 @@
             "engineType": "diesel",
             "mileage": 28000,
             "color": "Black",
-            "createdAt": "2023-09-01",
-            "totalServices": 3
+            "createdAt": "2023-09-01"
+            
         }
     ]
 }

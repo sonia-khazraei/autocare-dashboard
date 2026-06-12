@@ -44,7 +44,15 @@ export function hasReservations(carId: string): boolean {
 
 export function GetMyCars() {
   const data = JSON.parse(localStorage.getItem("cars") ?? "[]");
-  return data as Car[];
+  const reservations = GetReservations();
+  const updatedCars = data.map((car: Car) => ({
+    ...car,
+    totalServices: reservations.filter(
+      (reservation) =>
+        reservation.carId === car.id && reservation.status !== "completed",
+    ).length,
+  }));
+  return updatedCars;
 }
 
 export function GetServices() {
@@ -97,6 +105,13 @@ export function GetAvgCostPerService() {
   const average = sum / completedReservations.length;
 
   return Number(average.toFixed(2));
+}
+
+export function GetTotalService(carId: string) {
+  const reservations = GetReservations();
+  const completedReservations = reservations.filter((r) => r.carId == carId);
+
+  return completedReservations.length;
 }
 
 export function GetMostExpensiveService() {
@@ -191,7 +206,7 @@ export function GetYearsOfReservations(reservations: ReservationDetails[]) {
 }
 
 export function GetCarsofReservations() {
-  const cars = GetMyCars().map((car) => car.brand + "-" + car.model);
+  const cars = GetMyCars().map((car: Car) => car.brand + "-" + car.model);
   return ["All Cars", ...cars];
 }
 
