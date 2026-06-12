@@ -178,6 +178,18 @@ export function GroupReservationsByYear(
     }));
 }
 
+export function GetYearsOfReservations(reservations: ReservationDetails[]) {
+  const years = reservations.map((res) =>
+    new Date(res.scheduledDate).getFullYear().toString(),
+  );
+  return [...new Set(years), "All Years"].reverse();
+}
+
+export function GetCarsofReservations() {
+  const cars = GetMyCars().map((car) => car.brand + "-" + car.model);
+  return ["All Cars", ...cars];
+}
+
 export function BuildCostByCategoryChart(
   reservations: ReservationDetails[],
 ): any[] {
@@ -212,7 +224,7 @@ export function BuildNestedCostByYearModel(
 
   for (const r of reservations) {
     const year = new Date(r.scheduledDate).getFullYear().toString();
-    const model = r.car.model;
+    const model = r.car.brand + "-" + r.car.model;
     const category = r.service.category;
     const cost = Number(r.price);
 
@@ -241,18 +253,18 @@ export function BuildNestedCostByYearModel(
   return Object.values(grouped).sort((a, b) => Number(a.name) - Number(b.name));
 }
 
-export function BuildPieChartByCarModel(
+export function BuildPieChartCategoryByYear(
   reservations: ReservationDetails[],
 ): PieChartByModel {
   const result: Record<string, Record<Category, number>> = {};
 
   for (const r of reservations) {
-    const model = r.car.model;
+    const year = new Date(r.scheduledDate).getFullYear().toString();
     const category = r.service.category as Category;
     const cost = Number(r.price);
 
-    if (!result[model]) {
-      result[model] = {
+    if (!result[year]) {
+      result[year] = {
         maintenance: 0,
         inspection: 0,
         diagnostics: 0,
@@ -260,7 +272,7 @@ export function BuildPieChartByCarModel(
       };
     }
 
-    result[model][category] += cost;
+    result[year][category] += cost;
   }
 
   // convert to pie chart format
@@ -297,7 +309,7 @@ export function BuildPieChartByService(
     .map(([name, value]) => ({
       name: name as Category,
       value,
-      color: categoryColors[name as Category],
+      color: serviceColors[name],
     }))
     .sort((a, b) => b.value - a.value); // optional: biggest first
 }
@@ -327,6 +339,17 @@ const categoryColors: Record<Category, string> = {
   inspection: "red.3",
   diagnostics: "orange.3",
   repair: "green.4",
+};
+
+const serviceColors: Record<string, string> = {
+  "Full Service": "blue.3",
+  "Oil Change": "red.3",
+  "Engine Diagnostics": "green.3",
+  "Battery Replacement": "orange.3",
+  "Wheel Alignment": "grape.3",
+  "Tire Rotation": "cyan.3",
+  "Brake Inspection": "gray.3",
+  "Air Filter Replacement": "yellow.3",
 };
 
 export function BuildCategoryPieChart(

@@ -28,7 +28,7 @@ export default function Dashboard() {
         <div className="flex flex-col">
             <div className="flex flex-col lg:flex-row w-full gap-4 xl:grow" >
                 <Card className="w-full lg:!w-2/3 justify-center items-center">
-                    <BarChart data={data} h={220} series={[{
+                    <BarChart unit="$" data={data} h={220} series={[{
                         name: 'maintenance',
                         color: 'blue.3',
                     }, {
