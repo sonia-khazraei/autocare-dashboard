@@ -12,10 +12,13 @@ export default function Dashboard() {
     const mostEspensive = GetMostExpensiveService()
     const avgCost = GetAvgCostPerService();
     const totalCost = GetTotalCost()
-    const reservations = GetReservationsWithDetails().filter(re => re.status != "upcoming")
+    const allReservations = GetReservationsWithDetails()
+    const reservations = allReservations.filter(re => re.status != "upcoming")
+    const upcomingReservation = allReservations.filter(r => r.status == "upcoming").slice(0, 2)
 
     const data = BuildCostByCategoryChart(reservations)
     const dataPie = BuildCategoryPieChart(reservations)
+
 
 
     return <div className="flex flex-col gap-4 h-full">
@@ -89,8 +92,9 @@ export default function Dashboard() {
             <Text fw={"bold"} c={'gray.7'}>Upcoming Services</Text>
             <Space h={12} />
             <SimpleGrid cols={{ base: 1, md: 2 }}>
-                <UpComingReservation carModel="Toyota Corolla 2019" plateNumber="AB-123-CD" serviceType="Tire Rotation" scheduledDate="2024" cost={24} />
-                <UpComingReservation carModel="Hyundai 2019" plateNumber="AB-123-CD" serviceType="Oil Change" scheduledDate="2024" cost={24} />
+                {upcomingReservation.map(ur => (
+                    <UpComingReservation key={ur.id} carModel={ur.car.brand + " " + ur.car.model} plateNumber={ur.car.plateNumber} serviceType={ur.service.name} scheduledDate={ur.scheduledDate} cost={Number(ur.price)} />))}
+
             </SimpleGrid>
             <Space h={12} />
             <div className="self-center md:flex gap-3">
