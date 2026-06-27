@@ -13,6 +13,11 @@ import { ModalsProvider } from '@mantine/modals';
 import { SeedDatabase } from './lib/Util';
 import { Notifications } from '@mantine/notifications';
 
+/// <reference types="vite-plugin-pwa/client" />
+import { registerSW } from 'virtual:pwa-register'
+
+registerSW({ immediate: true })
+
 SeedDatabase()
 
 createRoot(document.getElementById('root')!).render(
