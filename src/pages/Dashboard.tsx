@@ -25,10 +25,10 @@ export default function Dashboard() {
             <CostAnalyticsCard title="Most Expensive Service" cost={Number(mostEspensive?.price)} serviceName={mostEspensive?.serviceId} icon="expensive" />
         </SimpleGrid>
 
-        <div className="flex flex-col">
-            <div className="flex flex-col lg:flex-row w-full gap-4 xl:grow" >
-                <Card className="w-full lg:!w-2/3 justify-center items-center">
-                    <BarChart unit="$" data={data} h={220} series={[{
+        <div className="flex flex-col lg:grow-1">
+            <div className="flex flex-col lg:grow-1 lg:flex-row w-full gap-4 xl:grow" >
+                <Card className="w-full lg:grow-1 lg:!w-2/3 justify-center items-center">
+                    <BarChart unit="$" data={data} mih={220} h={"100%"} series={[{
                         name: 'maintenance',
                         color: 'blue.3',
                     }, {

@@ -1,5 +1,5 @@
 import { Button, Menu } from "@mantine/core";
-import { AvatarIcon, ChangePassword, IconChevronDown, Logout, User } from "../../icons/Icons";
+import { AvatarIcon, ChangePassword, IconChevronDown, Logout } from "../../icons/Icons";
 
 export default function UserMenu() {
     return (

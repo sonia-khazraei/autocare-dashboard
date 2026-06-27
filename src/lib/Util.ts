@@ -52,7 +52,7 @@ export function GetMyCars() {
         reservation.carId === car.id && reservation.status !== "completed",
     ).length,
   }));
-  return updatedCars;
+  return updatedCars as Car[];
 }
 
 export function GetServices() {

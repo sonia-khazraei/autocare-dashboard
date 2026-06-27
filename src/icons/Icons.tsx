@@ -25,7 +25,6 @@ const Icon = ({ name }: IconProps) => {
   else if (name === "all") return <All />;
   else if (name === "data-entry") return <DataEntry />;
   else if (name === "sending") return <Sending />;
-  else if (name === "archived") return <Archived />;
   else if (name === "eslahi") return <Eslahi />;
   else if (name === "ebtali") return <Ebtal />;
   else if (name === "bargasht") return <SendBack />;
@@ -452,7 +451,7 @@ export const Trash = ({ color }: any) => (
   </svg>
 );
 
-export const Edit = ({ color }: any) => (
+export const Edit = () => (
   <svg
     width="22"
     height="22"
@@ -799,18 +798,6 @@ export const Sending = () => (
   </svg>
 );
 
-export const Archived = ({ size }: any) => (
-  <svg
-    width={size ? size : "24px"}
-    height={size ? size : "24px"}
-    fill="currentColor"
-    viewBox="0 0 122.88 95.21"
-  >
-    <g>
-      <path d="M2.48,20.74h4.5v-9.86c0-1.37,1.11-2.48,2.48-2.48h4.41V2.48c0-1.37,1.11-2.48,2.48-2.48h40.26c1.37,0,2.48,1.11,2.48,2.48 V8.4h54.3c1.37,0,2.48,1.11,2.48,2.48v9.86h4.53c1.37,0,2.48,1.11,2.48,2.48c0,0.18-0.02,0.36-0.06,0.52l-8.68,63.81 c-0.28,2.08-1.19,4.01-2.59,5.41c-1.38,1.38-3.21,2.24-5.36,2.24H14.7c-2.16,0-4.03-0.87-5.43-2.26c-1.41-1.41-2.31-3.35-2.54-5.46 l-6.72-64c-0.14-1.36,0.85-2.58,2.21-2.72C2.31,20.75,2.39,20.75,2.48,20.74L2.48,20.74L2.48,20.74L2.48,20.74z M61.44,31.02 c7.44,0,14.18,3.02,19.05,7.89c4.88,4.88,7.89,11.61,7.89,19.06c0,7.44-3.02,14.18-7.89,19.06c-4.88,4.88-11.61,7.89-19.05,7.89 c-7.44,0-14.18-3.02-19.06-7.89c-4.88-4.88-7.89-11.61-7.89-19.06c0-7.44,3.02-14.18,7.89-19.06C47.26,34.04,54,31.02,61.44,31.02 L61.44,31.02z M77.15,42.26c-4.02-4.02-9.58-6.51-15.71-6.51c-6.14,0-11.69,2.49-15.71,6.51c-4.02,4.02-6.51,9.58-6.51,15.71 c0,6.14,2.49,11.69,6.51,15.71c4.02,4.02,9.58,6.51,15.71,6.51c6.14,0,11.69-2.49,15.71-6.51c4.02-4.02,6.51-9.58,6.51-15.71 C83.66,51.84,81.18,46.28,77.15,42.26L77.15,42.26z M74.25,58.4h-8.12v-12.8h-9.15v12.8l-8.35,0l12.8,12.46L74.25,58.4L74.25,58.4z M9.46,25.71H5.23l6.43,61.27c0.1,0.98,0.5,1.85,1.1,2.46c0.5,0.5,1.17,0.81,1.93,0.81h91.5c0.75,0,1.38-0.3,1.87-0.79 c0.62-0.62,1.03-1.53,1.17-2.55l8.32-61.19L9.46,25.71L9.46,25.71L9.46,25.71z M11.94,13.37v7.36l98.97-1.05v-6.31h-54.3 c-1.37,0-2.48-1.11-2.48-2.48V4.97h-35.3v5.92c0,1.37-1.11,2.48-2.48,2.48L11.94,13.37L11.94,13.37L11.94,13.37z" />
-    </g>
-  </svg>
-);
 
 export const Unarchived = () => (
   <svg width="20" height="20" viewBox="0 0 123 96" fill="currentColor">
@@ -837,7 +824,7 @@ export const Unarchived = () => (
   </svg>
 );
 
-export const Settings = ({ size }) => (
+export const Settings = ({ size }: any) => (
   <svg
     width={size ? size : "24"}
     height={size ? size : "24"}
@@ -879,7 +866,7 @@ export const Seller = () => (
   </svg>
 );
 
-export const Cancel = ({ color }) => (
+export const Cancel = ({ color }: any) => (
   <svg
     viewBox="0 0 24 24"
     width="24"
@@ -890,7 +877,7 @@ export const Cancel = ({ color }) => (
   </svg>
 );
 
-export const Checked = ({ color }) => (
+export const Checked = ({ color }: any) => (
   <svg
     viewBox="0 0 24 24"
     width="24"
@@ -919,7 +906,7 @@ export const Filter = () => (
   </svg>
 );
 
-export const Grip = ({ color }) => (
+export const Grip = ({ color }: any) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -965,7 +952,7 @@ export const More = () => (
   </svg>
 );
 
-export const Contract = ({ size }) => (
+export const Contract = ({ size }: any) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size ?? 24}

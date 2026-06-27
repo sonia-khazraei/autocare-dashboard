@@ -39,7 +39,7 @@
         {
             "id": "tire-rotation",
             "name": "Tire Rotation",
-            "description": "Rotate tires to ensure even wear",
+            "description": "Rotate tires to ensure even wear and extend tire life.",
             "basePrice": 39,
             "discountPercentage": 5,
             "durationMinutes": 25,
