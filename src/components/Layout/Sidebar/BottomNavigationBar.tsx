@@ -5,7 +5,7 @@ import classes from './Sidebar.module.css';
 
 export default function BottomNavigationBar() {
     return (
-        <Box className="flex justify-center md:hidden" >
+        <Box style={{ paddingBottom: "env(safe-area-inset-bottom)" }} className="flex justify-center md:hidden" >
             {data.map(item => (
                 <Link to={item.link}
                     activeProps={{ className: classes.active }}
