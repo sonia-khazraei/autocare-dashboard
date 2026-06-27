@@ -20,12 +20,12 @@ export default function Analytics() {
 
     const serviceData = selectedYear != "All Years" ? BuildPieChartByServiceYear(reservationData, Number(selectedYear)) : BuildPieChartByService(reservationData)
 
-    return <div>
-        <div className="px-2">
-            <Space h={90} className="md:hidden" />
-            <Stack align="center" >
-                <div className="bg-white p-2 fixed top-[60px] z-2 md:relative md:top-0" >
-                    <Group>
+    return <div className="lg:h-full">
+        <div className="lg:h-full px-2">
+            <Space h={140} className="md:hidden" />
+            <Stack align="center" className="lg:h-full" >
+                <div className="w-full lg:w-11/12 mt-4 bg-white p-2 fixed top-[60px] z-2 md:relative md:top-0" >
+                    <div className="flex flex-col gap-2 md:flex-row md:gap-3">
                         <div>
                             <SegmentedControl
                                 value={selectedYear}
@@ -33,7 +33,6 @@ export default function Analytics() {
                                 data={years}
                             />
                         </div>
-                        <Space h={8} />
                         <div>
                             <SegmentedControl
                                 value={selectedCar}
@@ -41,15 +40,17 @@ export default function Analytics() {
                                 data={myCars}
                             />
                         </div>
-                        <SegmentedControl
-                            value={pieType}
-                            data={["percent", "value"]}
-                            onChange={setPieType}
-                        />
-                    </Group>
+                        <div>
+                            <SegmentedControl
+                                value={pieType}
+                                data={["percent", "value"]}
+                                onChange={setPieType}
+                            />
+                        </div>
+                    </div>
                 </div>
-                <Card className="w-full lg:!w-3/4 justify-center items-center">
-                    <BarChart data={barChartData} unit="$" h={180} series={[{
+                <Card className="w-full lg:h-full grow-1 lg:!w-11/12 justify-center items-center">
+                    <BarChart data={barChartData} unit="$" h={200} mah={400} classNames={{ root: "lg:!h-full" }} series={[{
                         name: 'maintenance',
                         color: 'blue.3',
                     }, {
@@ -78,9 +79,9 @@ export default function Analytics() {
                         ))}
                     </Group>
                 </Card>
-                <div>
-                    <div className="flex flex-col lg:flex-row lg:justify-between gap-2">
-                        <Group wrap="nowrap" justify="space-between">
+                <div className="flex lg:w-11/12">
+                    <div className="flex flex-col w-full xl:flex-row xl:justify-center gap-2">
+                        <Group wrap="nowrap" justify="space-between" className="grow-1 bg-white px-4">
                             <Stack className="p-2" gap={4}>
                                 <Text fw={"bold"} c={"gray"} >Costs by Categories</Text>
                                 {dataPie.map((item) => (
@@ -98,7 +99,7 @@ export default function Analytics() {
                                 ))}
                             </Stack>
                             <Card className=" justify-center items-center">
-                                <PieChart withLabels labelsType={pieType == "percent" ? "percent" : "value"} size={120} w={180} h={180} labelsPosition={"outside"}
+                                <PieChart withLabels labelsType={pieType == "percent" ? "percent" : "value"} size={100} w={180} h={180} labelsPosition={"outside"}
                                     withLabelsLine={true} data={dataPie}
                                     pieProps={{
                                         onClick: (_, index) => {
@@ -110,9 +111,9 @@ export default function Analytics() {
                             </Card>
                         </Group>
                         <Space h={8} />
-                        <Group wrap="nowrap" justify="space-between">
-                            <Card className=" justify-center items-center">
-                                <PieChart withLabels size={120} w={180} h={180} labelsPosition={"outside"} labelsType={pieType == "percent" ? "percent" : "value"}
+                        <Group wrap="nowrap" justify="space-between" className="grow-1 bg-white lg:px-2">
+                            <Card className="justify-center items-center">
+                                <PieChart withLabels size={100} w={180} h={180} labelsPosition={"outside"} labelsType={pieType == "percent" ? "percent" : "value"}
                                     withLabelsLine={true} data={serviceData}
                                     pieProps={{
                                         onClick: (_, index) => {
