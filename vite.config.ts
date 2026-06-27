@@ -19,9 +19,10 @@ export default defineConfig({
         enabled: true,
       },
       manifest: {
-        name: "CarService",
-        short_name: "CarService",
-        description: "Book car maintenance",
+        name: "AutoCare",
+        short_name: "AutoCare",
+        description:
+          "Manage car repairs, maintenance schedules, and service records with ease.",
         theme_color: "#236bb6",
         background_color: "#236bb6",
         display: "standalone",
