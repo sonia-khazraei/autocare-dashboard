@@ -48,25 +48,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg}"],
-        runtimeCaching: [
-          {
-            urlPattern: ({ request }) => request.destination === "document",
-            handler: "NetworkFirst",
-          },
-          {
-            urlPattern: ({ request }) => request.destination === "script",
-            handler: "StaleWhileRevalidate",
-          },
-          {
-            urlPattern: ({ request }) => request.destination === "style",
-            handler: "StaleWhileRevalidate",
-          },
-          {
-            urlPattern: ({ request }) => request.destination === "image",
-            handler: "CacheFirst",
-          },
-        ],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,json}"],
+        navigateFallback: "index.html",
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
       },
     }),
   ],
