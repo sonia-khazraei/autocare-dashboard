@@ -9,122 +9,171 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AnalyticsRouteImport } from './routes/analytics'
-import { Route as BookRouteImport } from './routes/book'
-import { Route as CarsRouteImport } from './routes/cars'
-import { Route as ReservationsRouteImport } from './routes/reservations'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthIndexRouteImport } from './routes/_auth/index'
+import { Route as AuthAnalyticsRouteImport } from './routes/_auth/analytics'
+import { Route as AuthBookRouteImport } from './routes/_auth/book'
+import { Route as AuthCarsRouteImport } from './routes/_auth/cars'
+import { Route as AuthReservationsRouteImport } from './routes/_auth/reservations'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthIndexRoute = AuthIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
-const AnalyticsRoute = AnalyticsRouteImport.update({
+const AuthAnalyticsRoute = AuthAnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
-const BookRoute = BookRouteImport.update({
+const AuthBookRoute = AuthBookRouteImport.update({
   id: '/book',
   path: '/book',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
-const CarsRoute = CarsRouteImport.update({
+const AuthCarsRoute = AuthCarsRouteImport.update({
   id: '/cars',
   path: '/cars',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
-const ReservationsRoute = ReservationsRouteImport.update({
+const AuthReservationsRoute = AuthReservationsRouteImport.update({
   id: '/reservations',
   path: '/reservations',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/analytics': typeof AnalyticsRoute
-  '/book': typeof BookRoute
-  '/cars': typeof CarsRoute
-  '/reservations': typeof ReservationsRoute
+  '/': typeof AuthIndexRoute
+  '/login': typeof LoginRoute
+  '/analytics': typeof AuthAnalyticsRoute
+  '/book': typeof AuthBookRoute
+  '/cars': typeof AuthCarsRoute
+  '/reservations': typeof AuthReservationsRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/analytics': typeof AnalyticsRoute
-  '/book': typeof BookRoute
-  '/cars': typeof CarsRoute
-  '/reservations': typeof ReservationsRoute
+  '/login': typeof LoginRoute
+  '/analytics': typeof AuthAnalyticsRoute
+  '/book': typeof AuthBookRoute
+  '/cars': typeof AuthCarsRoute
+  '/reservations': typeof AuthReservationsRoute
+  '/': typeof AuthIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/analytics': typeof AnalyticsRoute
-  '/book': typeof BookRoute
-  '/cars': typeof CarsRoute
-  '/reservations': typeof ReservationsRoute
+  '/_auth': typeof AuthRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_auth/analytics': typeof AuthAnalyticsRoute
+  '/_auth/book': typeof AuthBookRoute
+  '/_auth/cars': typeof AuthCarsRoute
+  '/_auth/reservations': typeof AuthReservationsRoute
+  '/_auth/': typeof AuthIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/analytics' | '/book' | '/cars' | '/reservations'
+  fullPaths: '/' | '/login' | '/analytics' | '/book' | '/cars' | '/reservations'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/analytics' | '/book' | '/cars' | '/reservations'
-  id: '__root__' | '/' | '/analytics' | '/book' | '/cars' | '/reservations'
+  to: '/login' | '/analytics' | '/book' | '/cars' | '/reservations' | '/'
+  id:
+    | '__root__'
+    | '/_auth'
+    | '/login'
+    | '/_auth/analytics'
+    | '/_auth/book'
+    | '/_auth/cars'
+    | '/_auth/reservations'
+    | '/_auth/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AnalyticsRoute: typeof AnalyticsRoute
-  BookRoute: typeof BookRoute
-  CarsRoute: typeof CarsRoute
-  ReservationsRoute: typeof ReservationsRoute
+  AuthRoute: typeof AuthRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/': {
+      id: '/_auth/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthIndexRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/analytics': {
-      id: '/analytics'
+    '/_auth/analytics': {
+      id: '/_auth/analytics'
       path: '/analytics'
       fullPath: '/analytics'
-      preLoaderRoute: typeof AnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthAnalyticsRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/book': {
-      id: '/book'
+    '/_auth/book': {
+      id: '/_auth/book'
       path: '/book'
       fullPath: '/book'
-      preLoaderRoute: typeof BookRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthBookRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/cars': {
-      id: '/cars'
+    '/_auth/cars': {
+      id: '/_auth/cars'
       path: '/cars'
       fullPath: '/cars'
-      preLoaderRoute: typeof CarsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthCarsRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/reservations': {
-      id: '/reservations'
+    '/_auth/reservations': {
+      id: '/_auth/reservations'
       path: '/reservations'
       fullPath: '/reservations'
-      preLoaderRoute: typeof ReservationsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthReservationsRouteImport
+      parentRoute: typeof AuthRoute
     }
   }
 }
 
+interface AuthRouteChildren {
+  AuthAnalyticsRoute: typeof AuthAnalyticsRoute
+  AuthBookRoute: typeof AuthBookRoute
+  AuthCarsRoute: typeof AuthCarsRoute
+  AuthReservationsRoute: typeof AuthReservationsRoute
+  AuthIndexRoute: typeof AuthIndexRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthAnalyticsRoute: AuthAnalyticsRoute,
+  AuthBookRoute: AuthBookRoute,
+  AuthCarsRoute: AuthCarsRoute,
+  AuthReservationsRoute: AuthReservationsRoute,
+  AuthIndexRoute: AuthIndexRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AnalyticsRoute: AnalyticsRoute,
-  BookRoute: BookRoute,
-  CarsRoute: CarsRoute,
-  ReservationsRoute: ReservationsRoute,
+  AuthRoute: AuthRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
