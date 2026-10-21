@@ -2,7 +2,7 @@ import { Space } from "@mantine/core";
 
 export default function LoginLayout({ children }: any) {
     return (
-        <div className=" p-10 lg:py-20  h-full  bg-gray-100 bg-[url('./assets/images/background.jpg')] bg-cover bg-repeat-round">
+        <div className="p-8 md:p-20 lg:py-20 h-full  bg-gray-100 bg-[url('./assets/images/background.jpg')] bg-cover bg-repeat-round">
             <div
                 style={{ borderRadius: 45, boxShadow: "#146cd1 4px 1px 20px" }}
                 className="lg:w-5/6 h-full  mx-auto bg-stone-100 shadow-xl"
