@@ -62,15 +62,14 @@ export default function Login({ redirectTo }: { redirectTo: string }) {
                             placeholder="username"
                             name="username"
                             radius={"md"}
-                            // rightSection={<Email />}
-                            label="username"
+                            label="Username"
                             {...form.getInputProps("username")}
                         />
                         <Space h={"sm"} />
 
                         <PasswordInput
                             radius={"md"}
-                            label="password"
+                            label="Password"
                             placeholder="password"
                             {...form.getInputProps("password")}
                         />
