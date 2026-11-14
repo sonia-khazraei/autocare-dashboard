@@ -20,7 +20,6 @@ real backend.
 - Cost analytics with charts
 - Discounted service pricing
 - Mobile-friendly responsive design
-- Reusable UI components documented in Storybook
 
 ---
 
@@ -30,10 +29,8 @@ real backend.
 - Vite\
 - React Router v6\
 - TanStack Query\
-- MSW (Mock Service Worker)\
 - LocalStorage\
 - Mantine Components\
-- Storybook\
 
 ---
 
@@ -63,22 +60,15 @@ This project does **not** use a real backend.
 - Total cost summary\
 - Monthly spending chart\
 - Cost by service type\
-- Toggle between **This Year** and **All Time**
+- Filter by years and cars
 
 ---
 
 ## 📱 Responsive Design
 
 - Sidebar navigation on desktop\
-- Bottom tab bar on mobile\
+- Bottom tab bar on mobile and tablets
 - Fully responsive layouts
-
----
-
-## 📘 Storybook
-
-Storybook is used to document reusable UI components and demonstrate
-loading, empty, and error states using MSW.
 
 ---
 
@@ -88,8 +78,6 @@ loading, empty, and error states using MSW.
 npm install
 npm run dev
 ```
-
-Run Storybook:
 
 ```bash
 npm run storybook
