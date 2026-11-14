@@ -10,7 +10,7 @@ export default function () {
           h={41}
           alt="Car Logo"
           src="./CarLogo.JPG"
-          className="md:!opacity-0"
+          className="lg:!opacity-0"
         />
         <UserMenu />
       </div>

@@ -163,7 +163,7 @@ export default function Cars() {
         ))}
       </Stack>
       <Space h={32} />
-      <div className="w-full bg-neutral-100 py-2 fixed bottom-[100px] md:bottom-[10px]">
+      <div className="w-full bg-neutral-100 py-2 fixed bottom-[100px] lg:bottom-[10px]">
         <Button
           leftSection={<IconPlus size={16} />}
           className=""

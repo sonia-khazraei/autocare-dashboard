@@ -7,7 +7,7 @@ export default function BottomNavigationBar() {
   return (
     <Box
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      className="flex justify-center md:hidden"
+      className="flex justify-center md:gap-3 lg:hidden"
     >
       {data.map((item) => (
         <Link
