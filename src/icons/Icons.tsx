@@ -798,7 +798,6 @@ export const Sending = () => (
   </svg>
 );
 
-
 export const Unarchived = () => (
   <svg width="20" height="20" viewBox="0 0 123 96" fill="currentColor">
     <path
