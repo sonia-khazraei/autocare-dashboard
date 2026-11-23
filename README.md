@@ -5,6 +5,9 @@ services.\
 Users can add their cars, book repair or periodic services, manage
 reservations, and view cost analytics over time.
 
+It is a **Progressive Web App (PWA)**, so it can be installed on your
+device and used **offline**, just like a native app.
+
 This project is designed as a **portfolio showcase**, focusing on modern
 React architecture, UI design, and realistic data handling without a
 real backend.
@@ -20,6 +23,7 @@ real backend.
 - Cost analytics with charts
 - Discounted service pricing
 - Mobile-friendly responsive design
+- Installable PWA with offline support
 
 ---
 
@@ -27,10 +31,10 @@ real backend.
 
 - React + TypeScript\
 - Vite\
-- React Router v6\
-- TanStack Query\
+- TanStack Router\
 - LocalStorage\
 - Mantine Components\
+- PWA (Service Worker + Web App Manifest)
 
 ---
 
@@ -49,7 +53,6 @@ real backend.
 This project does **not** use a real backend.
 
 - Initial data is loaded from static JSON files\
-- MSW simulates API endpoints\
 - LocalStorage is used for temporary CRUD operations\
 - TanStack Query manages server state and caching
 
@@ -72,15 +75,35 @@ This project does **not** use a real backend.
 
 ---
 
+## 📲 Progressive Web App (PWA)
+
+AutoCare Dashboard can be installed on desktop and mobile devices and
+keeps working without an internet connection.
+
+- **Installable** -- Add the app to your home screen or desktop from
+  your browser's install prompt
+- **Offline support** -- App assets are cached by a service worker, and
+  your data stays available through LocalStorage
+- **App-like experience** -- Runs in its own standalone window with a
+  custom icon and splash screen
+- **Fast loading** -- Cached resources make repeat visits load quickly
+
+---
+
 ## 🚀 Getting Started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
+To test the PWA features (service worker and offline mode), run a
+production build, since the service worker may not be active in
+development:
+
 ```bash
-npm run storybook
+pnpm build
+pnpm preview
 ```
 
 ---
@@ -90,7 +113,8 @@ npm run storybook
 - Front-end architecture\
 - UI/UX decisions\
 - Component reusability\
-- Modern React patterns
+- Modern React patterns\
+- Offline-first, installable web experience
 
 ---
 
