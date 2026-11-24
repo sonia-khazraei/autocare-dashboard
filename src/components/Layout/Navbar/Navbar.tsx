@@ -9,7 +9,7 @@ export default function () {
           w={150}
           h={41}
           alt="Car Logo"
-          src="./CarLogo.JPG"
+          src="./CarLogo.png"
           className="lg:!opacity-0"
         />
         <UserMenu />

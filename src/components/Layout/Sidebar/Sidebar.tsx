@@ -20,7 +20,7 @@ export default function Sidebar() {
     <nav className={`!hidden lg:!flex ${classes.navbar} w-1/5`}>
       <div className={classes.navbarMain}>
         <Group className={classes.header} justify="space-between">
-          <Image w={150} mah={50} alt="Car Logo" src="./CarLogo.JPG" />
+          <Image w={150} mah={50} alt="Car Logo" src="./CarLogo.png" />
         </Group>
         {links}
       </div>
