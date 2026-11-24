@@ -37,9 +37,7 @@ export default function Login({ redirectTo }: { redirectTo: string }) {
   });
 
   function getFormTitle() {
-    return "Please enter admin for both username and password ";
-
-    // else if (message) return "کلمه عبور خود را وارد نمایید";
+    return "Please enter 'admin' for both username and password ";
   }
 
   return (
