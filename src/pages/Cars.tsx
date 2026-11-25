@@ -106,7 +106,7 @@ export default function Cars() {
               {" "}
               Plate Number <span style={{ color: "red" }}>*</span>
             </Text>
-            <Group wrap="nowrap">
+            <Group wrap="nowrap" gap={2}>
               <PinInput
                 length={2}
                 placeholder="A"
