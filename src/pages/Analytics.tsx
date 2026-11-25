@@ -69,7 +69,7 @@ export default function Analytics() {
         <Space h={155} className="md:hidden" />
         <Stack align="center" className="lg:h-full">
           <div className="w-full lg:w-11/12 mt-4 lg:mt-0 bg-white p-2 fixed top-[60px] z-2 md:relative md:top-0">
-            <div className="flex flex-col lg:gap-2 lg:flex-row md:justify-center md:gap-6">
+            <div className="flex flex-col gap-1 lg:gap-2 lg:flex-row md:justify-center md:gap-6">
               <div>
                 <SegmentedControl
                   value={selectedYear}
