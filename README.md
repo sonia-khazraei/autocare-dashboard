@@ -1,3 +1,6 @@
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://autocare-dashboard.sonia-khazraei.workers.
+dev/)
+
 # AutoCare Dashboard
 
 AutoCare Dashboard is a **front-end demo application** for managing car
