@@ -1,5 +1,4 @@
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://autocare-dashboard.sonia-khazraei.workers.
-dev/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://autocare-dashboard.sonia-khazraei.workers.dev/)
 
 # AutoCare Dashboard
 
